@@ -1,0 +1,463 @@
+/*
+ * XFCE/GTK 3 reusable theme framework
+ *
+ * Copy this file to ~/.themes/<theme-name>/gtk-3.0/gtk.css, or import it
+ * from that directory. Theme-wide colors are centralized as GTK named colors.
+ */
+
+/* --------------------------------------------------------------------------
+ * 1. Theme tokens
+ * -------------------------------------------------------------------------- */
+
+@define-color window_bg #eff1f5;
+@define-color window_fg #24262b;
+@define-color panel_bg #dfe3ea;
+@define-color panel_fg #24262b;
+@define-color base #ffffff;
+@define-color base_fg #24262b;
+@define-color selected_bg #4c6ef5;
+@define-color selected_fg #ffffff;
+@define-color accent #4c6ef5;
+@define-color accent_hover #5f7ff5;
+@define-color accent_active #3b5bdb;
+@define-color muted #6b7280;
+@define-color border #cbd0d9;
+@define-color border_strong #b7bdc8;
+@define-color hover #e7eaf0;
+@define-color active #d9dee8;
+@define-color insensitive #969dab;
+@define-color success #2f9e44;
+@define-color warning #f08c00;
+@define-color danger #e03131;
+
+@define-color shadow rgba(20, 24, 32, 0.18);
+@define-color tooltip_bg #30343b;
+@define-color tooltip_fg #ffffff;
+
+/* --------------------------------------------------------------------------
+ * 2. Global surfaces
+ * -------------------------------------------------------------------------- */
+
+* {
+    -GtkScrollbar-has-backward-stepper: false;
+    -GtkScrollbar-has-forward-stepper: false;
+    -GtkScrollbar-has-secondary-backward-stepper: false;
+    -GtkScrollbar-has-secondary-forward-stepper: false;
+    text-shadow: none;
+}
+
+window,
+dialog,
+assistant,
+.background {
+    background-color: @window_bg;
+    color: @window_fg;
+}
+
+headerbar,
+.titlebar {
+    min-height: 34px;
+    padding: 4px 8px;
+    background-color: @panel_bg;
+    color: @panel_fg;
+    border-bottom: 1px solid @border;
+}
+
+headerbar:backdrop,
+.titlebar:backdrop {
+    background-color: @window_bg;
+    color: @muted;
+}
+
+/* --------------------------------------------------------------------------
+ * 3. Buttons
+ * -------------------------------------------------------------------------- */
+
+button {
+    min-height: 26px;
+    padding: 5px 12px;
+    background-color: @base;
+    color: @window_fg;
+    border: 1px solid @border_strong;
+    border-radius: 6px;
+    box-shadow: 0 1px 1px @shadow;
+}
+
+button:hover {
+    background-color: @hover;
+    border-color: @border_strong;
+}
+
+button:active,
+button:checked {
+    background-color: @active;
+    border-color: @border_strong;
+    box-shadow: inset 0 1px 2px @shadow;
+}
+
+button:focus {
+    outline: 2px solid alpha(@accent, 0.35);
+    outline-offset: -2px;
+}
+
+button:disabled {
+    color: @insensitive;
+    background-color: @window_bg;
+    border-color: @border;
+    box-shadow: none;
+}
+
+button.suggested-action {
+    background-color: @accent;
+    color: @selected_fg;
+    border-color: @accent_active;
+}
+
+button.suggested-action:hover {
+    background-color: @accent_hover;
+}
+
+button.suggested-action:active {
+    background-color: @accent_active;
+}
+
+button.destructive-action {
+    background-color: @danger;
+    color: @selected_fg;
+    border-color: shade(@danger, 0.85);
+}
+
+button.flat,
+toolbar button,
+headerbar button,
+.titlebar button {
+    background-image: none;
+    background-color: transparent;
+    border-color: transparent;
+    box-shadow: none;
+}
+
+button.flat:hover,
+toolbar button:hover,
+headerbar button:hover,
+.titlebar button:hover {
+    background-color: @hover;
+    border-color: transparent;
+}
+
+/* --------------------------------------------------------------------------
+ * 4. Inputs
+ * -------------------------------------------------------------------------- */
+
+entry,
+spinbutton,
+combobox entry,
+textview,
+textview text {
+    background-color: @base;
+    color: @base_fg;
+    caret-color: @accent;
+}
+
+entry,
+spinbutton {
+    min-height: 28px;
+    padding: 4px 7px;
+    border: 1px solid @border_strong;
+    border-radius: 6px;
+    box-shadow: inset 0 1px 2px alpha(@shadow, 0.35);
+}
+
+entry:focus,
+spinbutton:focus {
+    border-color: @accent;
+    box-shadow: 0 0 0 2px alpha(@accent, 0.18);
+}
+
+entry:disabled,
+spinbutton:disabled {
+    color: @insensitive;
+    background-color: @window_bg;
+}
+
+selection,
+entry selection,
+textview selection {
+    background-color: @selected_bg;
+    color: @selected_fg;
+}
+
+label:disabled,
+button label:disabled {
+    color: @insensitive;
+}
+
+/* --------------------------------------------------------------------------
+ * 5. Menus, popovers, and tooltips
+ * -------------------------------------------------------------------------- */
+
+menubar {
+    background-color: @panel_bg;
+    color: @panel_fg;
+    border-bottom: 1px solid @border;
+}
+
+menu,
+.context-menu,
+popover {
+    padding: 5px;
+    background-color: @base;
+    color: @base_fg;
+    border: 1px solid @border;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px @shadow;
+}
+
+menuitem,
+popover row,
+modelbutton {
+    min-height: 24px;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+menuitem:hover,
+popover row:hover,
+modelbutton:hover {
+    background-color: @hover;
+}
+
+menuitem:active,
+popover row:active,
+modelbutton:active {
+    background-color: @active;
+}
+
+menuitem:disabled,
+modelbutton:disabled {
+    color: @insensitive;
+}
+
+separator {
+    background-color: @border;
+}
+
+menu separator {
+    min-height: 1px;
+    margin: 4px 6px;
+}
+
+tooltip {
+    padding: 5px 8px;
+    background-color: @tooltip_bg;
+    color: @tooltip_fg;
+    border: 1px solid shade(@tooltip_bg, 1.12);
+    border-radius: 4px;
+}
+
+/* --------------------------------------------------------------------------
+ * 6. Lists and notebooks
+ * -------------------------------------------------------------------------- */
+
+notebook {
+    background-color: @base;
+}
+
+notebook tab {
+    min-height: 28px;
+    padding: 4px 10px;
+    background-color: @window_bg;
+    color: @muted;
+    border: 1px solid @border;
+}
+
+notebook tab:checked {
+    background-color: @base;
+    color: @window_fg;
+    border-bottom-color: @base;
+}
+
+treeview,
+list,
+row {
+    background-color: @base;
+    color: @base_fg;
+}
+
+row {
+    padding: 4px 6px;
+}
+
+row:hover {
+    background-color: @hover;
+}
+
+row:selected,
+treeview:selected,
+treeview:selected:focus {
+    background-color: @selected_bg;
+    color: @selected_fg;
+}
+
+/* --------------------------------------------------------------------------
+ * 7. Controls
+ * -------------------------------------------------------------------------- */
+
+checkbutton,
+radiobutton {
+    color: @window_fg;
+}
+
+check,
+radio {
+    min-width: 16px;
+    min-height: 16px;
+    margin: 2px;
+    background-color: @base;
+    border: 1px solid @border_strong;
+}
+
+check {
+    border-radius: 4px;
+}
+
+radio {
+    border-radius: 50%;
+}
+
+check:checked,
+radio:checked {
+    background-color: @accent;
+    border-color: @accent_active;
+    color: @selected_fg;
+}
+
+check:disabled,
+radio:disabled {
+    background-color: @window_bg;
+    border-color: @border;
+}
+
+switch {
+    min-width: 36px;
+    min-height: 20px;
+    background-color: @border_strong;
+    border: 1px solid @border_strong;
+    border-radius: 999px;
+}
+
+switch:checked {
+    background-color: @accent;
+    border-color: @accent_active;
+}
+
+switch slider {
+    min-width: 18px;
+    min-height: 18px;
+    margin: 1px;
+    background-color: @base;
+    border-radius: 50%;
+    box-shadow: 0 1px 2px @shadow;
+}
+
+scale trough,
+progressbar trough {
+    min-height: 7px;
+    background-color: @active;
+    border: 1px solid @border;
+    border-radius: 999px;
+}
+
+scale highlight,
+progressbar progress {
+    min-height: 7px;
+    background-color: @accent;
+    border-radius: 999px;
+}
+
+scale slider {
+    min-width: 16px;
+    min-height: 16px;
+    background-color: @base;
+    border: 1px solid @border_strong;
+    border-radius: 50%;
+    box-shadow: 0 1px 2px @shadow;
+}
+
+progressbar text {
+    color: @window_fg;
+}
+
+/* --------------------------------------------------------------------------
+ * 8. Scrollbars
+ * -------------------------------------------------------------------------- */
+
+scrollbar {
+    background-color: transparent;
+}
+
+scrollbar slider {
+    min-width: 8px;
+    min-height: 8px;
+    margin: 2px;
+    background-color: alpha(@muted, 0.55);
+    border-radius: 999px;
+}
+
+scrollbar slider:hover {
+    background-color: alpha(@muted, 0.75);
+}
+
+scrollbar slider:active {
+    background-color: @muted;
+}
+
+/* --------------------------------------------------------------------------
+ * 9. Status and feedback
+ * -------------------------------------------------------------------------- */
+
+statusbar,
+toolbar,
+paned,
+.sidebar {
+    background-color: @panel_bg;
+    color: @panel_fg;
+}
+
+statusbar {
+    padding: 3px 6px;
+    border-top: 1px solid @border;
+}
+
+infobar.info {
+    background-color: alpha(@accent, 0.12);
+    color: @window_fg;
+}
+
+infobar.warning {
+    background-color: alpha(@warning, 0.16);
+    color: @window_fg;
+}
+
+infobar.error {
+    background-color: alpha(@danger, 0.16);
+    color: @window_fg;
+}
+
+/* XFCE panel and desktop helpers */
+xfce4-panel,
+#xfce4-panel,
+.xfce4-panel {
+    background-color: @panel_bg;
+    color: @panel_fg;
+}
+
+xfce4-panel button,
+#xfce4-panel button,
+.xfce4-panel button {
+    background-color: transparent;
+    color: @panel_fg;
+    border-color: transparent;
+    box-shadow: none;
+}
+
